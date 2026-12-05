@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CrewNest | Anjali Verma</title>
+<meta name="description" content="Case study: CrewNest, a privacy-first roster-aware assistant for cabin crew." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<nav id="nav">
+  <a href="index.html#hero" class="nav-logo">Anjali Verma</a>
+  <ul class="nav-links">
+    <li><a href="index.html#about">About</a></li><li><a href="index.html#skills">Skills</a></li><li><a href="index.html#experience">Experience</a></li><li><a href="index.html#projects">Projects</a></li><li><a href="index.html#contact">Contact</a></li>
+  </ul>
+</nav>
+<header class="case-hero">
+  <a class="case-back" href="index.html#projects">← All projects</a>
+  <p class="hero-eyebrow">Case study · 02</p>
+  <h1 class="hero-name">CrewNest</h1>
+  <p class="case-summary">A privacy-first, roster-aware assistant for cabin crew, designed from a problem I lived.</p>
+  <dl class="case-meta"><div><dt>Role</dt><dd>Product owner and technical lead</dd></div><div><dt>Type</dt><dd>Independent product</dd></div><div><dt>Stack</dt><dd>Antigravity, markdown agent skill cards, deterministic parser</dd></div><div><dt>Status</dt><dd>In personal use, pre external testing</dd></div></dl>
+</header>
+<section class="">
+  <div class="section-inner case-grid">
+    <div><p class="section-label">01 · Problem</p><h2 class="about-heading reveal">Three tools, <em>none connected.</em></h2></div>
+    <div class="reveal case-body"><p>Every roster cycle, cabin crew juggle three disconnected things: the duty schedule (company app), real-time flight, gate and aircraft changes (word of mouth and airport screens), and layover planning (scattered WhatsApp groups). I lived this as Qatar Airways cabin crew, and that pain point became the product.</p></div>
+  </div>
+</section>
+<section class="tint">
+  <div class="section-inner case-grid">
+    <div><p class="section-label">02 · Product definition</p><h2 class="about-heading reveal">Scoped from a wishlist to a <em>sequenced build.</em></h2></div>
+    <div class="reveal case-body"><p>I wrote the PRD myself and cut an unfocused five-feature wishlist into a utility-first sequence, with social features later. Chat, GPS tracking and a pay calculator were deliberately deprioritised.</p><ul class="exp-bullets"><li>Upload the roster once to derive the flight schedule.</li><li>Disruption alerts when flights change.</li><li>Privacy-safe presence status for friends.</li><li>Rest-protected layover plans built from other crew's posted recommendations.</li></ul></div>
+  </div>
+</section>
+<section class="">
+  <div class="section-inner case-grid">
+    <div><p class="section-label">03 · Key decision</p><h2 class="about-heading reveal">Deterministic parser, <em>not an LLM.</em></h2></div>
+    <div class="reveal case-body"><p>An LLM risked misreading the airline's fixed-width roster format, so I chose a deterministic geometric parser that reads character coordinates from the roster PDF to rebuild each day's duty cells. It checks itself by recomputing block hours from UTC conversions and comparing them with the airline-printed totals.</p><div class="metric-grid"><div class="metric"><span class="metric-num">30 of 30</span><span class="metric-label">Validated roster days matched</span></div><div class="metric"><span class="metric-num">None</span><span class="metric-label">LLM calls in parsing</span></div></div></div>
+  </div>
+</section>
+<section class="tint">
+  <div class="section-inner case-grid">
+    <div><p class="section-label">04 · Architecture</p><h2 class="about-heading reveal">Four agents, <em>editable skill cards.</em></h2></div>
+    <div class="reveal case-body"><p>Each agent is driven by its own markdown skill card, read fresh on every call, so behaviour can change without touching code.</p><div class="flow"><div class="flow-step"><b>Upload</b>Roster PDF</div><span class="flow-arrow">→</span><div class="flow-step"><b>Gate</b>Consent before upload</div><span class="flow-arrow">→</span><div class="flow-step"><b>Scan</b>Sensitive regions skipped</div><span class="flow-arrow">→</span><div class="flow-step"><b>Parse</b>Deterministic parser</div><span class="flow-arrow">→</span><div class="flow-step"><b>Verify</b>Block hours vs printed totals</div><span class="flow-arrow">→</span><div class="flow-step accent"><b>Agents</b>Roster interpreter, flight-change watcher, layover concierge, moderation</div></div></div>
+  </div>
+</section>
+<section class="">
+  <div class="section-inner case-grid">
+    <div><p class="section-label">05 · Privacy by design</p><h2 class="about-heading reveal">Built for <em>sensitive data.</em></h2></div>
+    <div class="reveal case-body"><ul class="exp-bullets"><li>A consent gate appears before any upload.</li><li>A scanner structurally skips the crew name, staff ID and hotel table.</li><li>Owner-only database access is enforced on every query.</li><li>Friends see only a short presence status (for example, on layover in Paris), never a flight number, hotel or raw roster.</li><li>Rest-hour maths is a hard constraint the layover concierge cannot override.</li></ul></div>
+  </div>
+</section>
+<section class="tint">
+  <div class="section-inner case-grid">
+    <div><p class="section-label">06 · How I built it</p><h2 class="about-heading reveal">I directed the build in <em>Antigravity.</em></h2></div>
+    <div class="reveal case-body"><p>I wrote structured, implementation-scoped prompts, reviewed generated code and plans against the spec, and decided what to fix, defer or reject. Reviews caught a broken presence-status function and a UI regression. I validated on my own roster and on a synthetic roster covering standby, simulator duty and long layovers.</p><p><strong>Status:</strong> in personal use, before external testing.</p></div>
+  </div>
+</section>
+<section class="case-dark">
+  <div class="section-inner case-grid">
+    <div><p class="section-label">07 · Demo &amp; files</p><h2 class="about-heading reveal">Walkthrough <em>and documents.</em></h2></div>
+    <div class="reveal case-body">
+      <p>Demos use a synthetic roster with a fake identity, never real crew data.</p><br />
+      <!-- VIDEO: paste a YouTube, Vimeo or Loom link, or assets/.../file.mp4, into data-video="" -->
+      <div class="video-frame" data-video="">Demo video coming soon</div>
+      <!-- FILES: set each href to its file, then delete the "is-pending" class from that link -->
+      <div class="file-list"><a class="file-item is-pending" href="#"><span class="file-name">CrewNest PRD</span><span class="file-type">PDF</span></a><a class="file-item is-pending" href="#"><span class="file-name">Architecture diagram</span><span class="file-type">PDF</span></a><a class="file-item is-pending" href="#"><span class="file-name">Sample agent skill card</span><span class="file-type">Markdown</span></a><a class="file-item is-pending" href="#"><span class="file-name">Synthetic demo roster</span><span class="file-type">PDF</span></a></div>
+    </div>
+  </div>
+</section>
+<a class="next-project" href="navis.html"><span>Next project</span><strong>NAVIS ↗</strong></a>
+<footer>
+  <span>© 2026 Anjali Verma</span>
+  <span>Delhi, India</span>
+  <span>Aspiring Product Manager</span>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>

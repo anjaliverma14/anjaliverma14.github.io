@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NAVIS | Anjali Verma</title>
+<meta name="description" content="Case study: NAVIS, a multi-agent AI travel planning system." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<nav id="nav">
+  <a href="index.html#hero" class="nav-logo">Anjali Verma</a>
+  <ul class="nav-links">
+    <li><a href="index.html#about">About</a></li><li><a href="index.html#skills">Skills</a></li><li><a href="index.html#experience">Experience</a></li><li><a href="index.html#projects">Projects</a></li><li><a href="index.html#contact">Contact</a></li>
+  </ul>
+</nav>
+<header class="case-hero">
+  <a class="case-back" href="index.html#projects">← All projects</a>
+  <p class="hero-eyebrow">Case study · 01</p>
+  <h1 class="hero-name">NAVIS</h1>
+  <p class="case-summary">A multi-agent AI travel planner, taken from customer research to a working prototype.</p>
+  <dl class="case-meta"><div><dt>Role</dt><dd>Technical build and Jira owner; co-author of PRD and roadmap</dd></div><div><dt>Team</dt><dd>4 people, BITSoM x Masai capstone</dd></div><div><dt>Stack</dt><dd>Lovable, n8n, Groq, Jira</dd></div><div><dt>Status</dt><dd>Working prototype on simulated data</dd></div></dl>
+</header>
+<section class="">
+  <div class="section-inner case-grid">
+    <div><p class="section-label">01 · Problem</p><h2 class="about-heading reveal">Planning one trip took <em>12+ hours</em> across 10+ platforms.</h2></div>
+    <div class="reveal case-body"><p>Travellers stitch together flights, stays and activities across many tools, and the costs that matter surface late. In a real-action test on MakeMyTrip, completing the task took about 5 minutes over 8 screens in the app, and the cancellation and date-change fees (₹3,999 and ₹2,999) appeared only after opening fare details.</p><p>NAVIS is a multi-agent AI planner that builds a personalised itinerary, with a rationale for each day, from travel type, budget and interests.</p></div>
+  </div>
+</section>
+<section class="tint">
+  <div class="section-inner case-grid">
+    <div><p class="section-label">02 · Discovery</p><h2 class="about-heading reveal">Research that <em>mapped to features.</em></h2></div>
+    <div class="reveal case-body"><p>With the team, I ran discovery in two parts, and every finding was mapped to a feature.</p><ul class="exp-bullets"><li><strong>5 JTBD interviews</strong> and a <strong>2-channel real-action test</strong> on MakeMyTrip.</li><li><strong>5 renewal-objection interviews</strong>: 3 of 5 users cited trust (unproven data, AI accuracy, suspected hidden commission).</li></ul><p>The trust finding shaped the retention levers: per-trip pricing, visible data sources and confidence indicators, and a Pro tier built on what free tools cannot do.</p></div>
+  </div>
+</section>
+<section class="">
+  <div class="section-inner case-grid">
+    <div><p class="section-label">03 · Product definition</p><h2 class="about-heading reveal">A PRD with <em>measurable</em> targets.</h2></div>
+    <div class="reveal case-body"><p>The team-built PRD covers 3 personas (primary: frequent travellers), a Lean Canvas (freemium, per-trip fee, 3 to 8 percent commission) and the launch targets below. These are targets, not measured results.</p><div class="metric-grid"><div class="metric"><span class="metric-num">&lt; 2 hrs</span><span class="metric-label">Planning time</span></div><div class="metric"><span class="metric-num">15–30%</span><span class="metric-label">Budget savings</span></div><div class="metric"><span class="metric-num">NPS 40+</span><span class="metric-label">Satisfaction</span></div><div class="metric"><span class="metric-num">25%+</span><span class="metric-label">D30 retention</span></div><div class="metric"><span class="metric-num">95%</span><span class="metric-label">AI factual accuracy</span></div><div class="metric"><span class="metric-num">50</span><span class="metric-label">Query golden-set (planned)</span></div></div><p>I co-prioritised the MVP with MoSCoW and RICE, set an explicit out-of-scope list, and co-authored a 14-week phased plan and a v1 to v3 roadmap.</p></div>
+  </div>
+</section>
+<section class="tint">
+  <div class="section-inner case-grid">
+    <div><p class="section-label">04 · Execution</p><h2 class="about-heading reveal">Backlog and sprint, <em>run in Jira.</em></h2></div>
+    <div class="reveal case-body"><p>I created and ran the Jira backlog and the first sprint.</p><div class="metric-grid"><div class="metric"><span class="metric-num">12</span><span class="metric-label">Tickets</span></div><div class="metric"><span class="metric-num">6</span><span class="metric-label">Epics</span></div><div class="metric"><span class="metric-num">30</span><span class="metric-label">Story points, Sprint 1 (6 tickets, 28 Jul to 2 Aug)</span></div></div></div>
+  </div>
+</section>
+<section class="">
+  <div class="section-inner case-grid">
+    <div><p class="section-label">05 · Prototype</p><h2 class="about-heading reveal">I built the <em>prototype</em> myself.</h2></div>
+    <div class="reveal case-body"><p>I designed the Lovable front end and built a self-hosted n8n workflow on a Groq LLM, connected through ngrok.</p><div class="flow"><div class="flow-step"><b>Input</b>Travel type, budget, interests</div><span class="flow-arrow">→</span><div class="flow-step"><b>Front end</b>Lovable app</div><span class="flow-arrow">→</span><div class="flow-step"><b>Backend</b>n8n webhook, Groq LLM</div><span class="flow-arrow">→</span><div class="flow-step"><b>Agents</b>Flight, Hotel and Activity agents</div><span class="flow-arrow">→</span><div class="flow-step"><b>Compiler</b>AI itinerary compiler</div><span class="flow-arrow">→</span><div class="flow-step accent"><b>Totals</b>Deterministic cost totals</div></div><p>The output is an itinerary personalised to the traveller, with a rationale for each day. It runs on simulated sample data, not live travel APIs.</p></div>
+  </div>
+</section>
+<section class="tint">
+  <div class="section-inner case-grid">
+    <div><p class="section-label">06 · Iteration</p><h2 class="about-heading reveal">Testing exposed a flaw, <em>so I fixed it.</em></h2></div>
+    <div class="reveal case-body"><p>Every search returned the same Goa results and ignored interests. I added destination-aware agents covering 10 destinations, and a deterministic totals step so model-generated prices cannot be miscalculated.</p></div>
+  </div>
+</section>
+<section class="">
+  <div class="section-inner case-grid">
+    <div><p class="section-label">07 · Limits</p><h2 class="about-heading reveal">What it is, <em>and is not yet.</em></h2></div>
+    <div class="reveal case-body"><ul class="exp-bullets"><li>Uses simulated sample data; there are no live travel APIs yet.</li><li>The 95 percent accuracy target depends on a golden-set evaluation that is planned, not yet run.</li><li>The backend is self-hosted, so the live demo may be offline at times. The video below shows the full flow.</li></ul></div>
+  </div>
+</section>
+<section class="case-dark">
+  <div class="section-inner case-grid">
+    <div><p class="section-label">08 · Demo &amp; files</p><h2 class="about-heading reveal">See it <em>working.</em></h2></div>
+    <div class="reveal case-body">
+      <p>Try the live app, watch the walkthrough, or open the project documents.</p><br />
+      <!-- VIDEO: paste a YouTube, Vimeo or Loom link, or assets/.../file.mp4, into data-video="" -->
+      <div class="video-frame" data-video="">Demo video coming soon</div>
+      <!-- FILES: set each href to its file, then delete the "is-pending" class from that link -->
+      <div class="file-list"><a class="file-item" href="https://travel-navis.lovable.app"><span class="file-name">Live app: travel-navis.lovable.app</span><span class="file-type">Link</span></a><a class="file-item is-pending" href="#"><span class="file-name">NAVIS PRD</span><span class="file-type">PDF</span></a><a class="file-item is-pending" href="#"><span class="file-name">Capstone presentation</span><span class="file-type">PDF</span></a><a class="file-item is-pending" href="#"><span class="file-name">Jira backlog and Sprint 1 board</span><span class="file-type">PDF</span></a><a class="file-item is-pending" href="#"><span class="file-name">Figma prototype</span><span class="file-type">Link</span></a></div>
+    </div>
+  </div>
+</section>
+<a class="next-project" href="crewnest.html"><span>Next project</span><strong>CrewNest ↗</strong></a>
+<footer>
+  <span>© 2026 Anjali Verma</span>
+  <span>Delhi, India</span>
+  <span>Aspiring Product Manager</span>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>
